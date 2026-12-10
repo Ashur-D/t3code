@@ -21609,5 +21609,19 @@
   "56a3cb02e961194c": "暂无子智能体",
   "1108860eb12b1a2c": "自动打开子智能体、PR 与改动面板",
   "5343a6d5a58c9fee": "优先打开运行中的子智能体和关联的 pull request；否则在改动至少 3 个文件或 50 行时打开“改动”面板。",
-  "03f05e395eb0ecad": "主动 自动打开 子智能体 智能体 差异 PR pr 右侧面板 完成"
+  "03f05e395eb0ecad": "主动 自动打开 子智能体 智能体 差异 PR pr 右侧面板 完成",
+  "2cf0ffa7e34795e7": "Always available.",
+  "5790e92d47208b33": "To-dos",
+  "6373e8206cbe2b78": "Keep a list of your own tasks.",
+  "53768d7ec9624eb7": ["To-dos, ", ["count"], " open"],
+  "86809009996a2074": "New to-do",
+  "50667adfa2f5a715": "Add a to-do",
+  "d91b9701b3bd9223": "Add to-do",
+  "872cfce49c5e09c8": "Nothing to do yet.",
+  "37812762a14a48fa": "Saved on this device and shared by every thread.",
+  "cf042a4291a56972": [["open"], " open, ", ["completed"], " done"],
+  "a1d046a5595cda93": [["open"], " open"],
+  "c5dbc87899c7e1f1": "Clear completed",
+  "adf638238deaa7a0": "Toggle to-do",
+  "ff7e0239b9a585ac": "Delete to-do"
 }

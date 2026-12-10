@@ -132,8 +132,10 @@ import {
   useComposerThreadDraft,
 } from "../../composerDraftStore";
 import { buildDraftThreadRouteParams, buildThreadRouteParams } from "../../threadRoutes";
+import { openTodoCount, useTodoStore } from "../../todoStore";
 import { ComposerStashBadge } from "./ComposerStashBadge";
 import { ComposerStashMenu } from "./ComposerStashMenu";
+import { ComposerTodoBadge } from "./ComposerTodoBadge";
 import { useComposerTriggerState } from "./useComposerTriggerState";
 import { useComposerMenuItems } from "./useComposerMenuItems";
 import { useComposerMultilinePrompt } from "./useComposerMultilinePrompt";
@@ -2878,6 +2880,12 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
           }
         : null,
   });
+  const todoItems = useTodoStore((state) => state.items);
+  // The right panel only exists for a real thread, so a draft has nowhere to show to-dos yet.
+  const todoBadgeCount = typeof composerDraftTarget === "string" ? 0 : openTodoCount(todoItems);
+  const openTodosStable = useStableCallback(() => {
+    useRightPanelStore.getState().open(routeThreadRef, "todos");
+  });
   const hasBlockingComposerTopDrawer = pendingUserInputs.length > 0;
   const composerControlsCollapsed = isComposerCollapsedMobile;
   // The collapsed mobile web composer keeps a second controls row inside the card.
@@ -4283,6 +4291,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
             </ComposerBanner.Attachment>
           ) : null}
         </ComposerBanner.Column>
+        <ComposerTodoBadge count={todoBadgeCount} onOpen={openTodosStable} />
         <ComposerStashBadge
           count={stashQueue.length}
           menuOpen={isStashMenuOpen}

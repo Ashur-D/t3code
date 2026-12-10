@@ -59,6 +59,7 @@ import {
   FileDiff,
   Files,
   Globe2,
+  ListTodoIcon,
   MessagesSquare,
   Plus,
   TerminalSquare,
@@ -186,6 +187,8 @@ export interface RightPanelTabsProps {
   onAddSubagents?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  /** Absent where the user's to-do list is not offered. */
+  onAddTodos?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -226,6 +229,7 @@ const SURFACE_DISABLED_REASONS = {
   device: msg("Devices are only available from a thread."),
   subagents: msg("This thread has no subagents yet."),
   sideChat: msg("Side chats start after the first message."),
+  todos: msg("Always available."),
 } as const;
 
 // Closed keepMounted popups must stop blocking shortcuts once their exit transition ends.
@@ -253,6 +257,7 @@ const SURFACE_UNAVAILABLE_HINTS = {
   device: msg("Available from a thread."),
   subagents: msg("No subagents in this thread yet."),
   sideChat: msg("Available after the first message."),
+  todos: msg("Always available."),
 } as const;
 
 type TabContextMenuAction =
@@ -380,6 +385,8 @@ function RightPanelEmptyState(props: {
   onAddSubagents?: (() => void) | undefined;
   /** Absent where side chats are not offered. */
   onAddSideChat?: (() => void) | undefined;
+  /** Absent where the user's to-do list is not offered. */
+  onAddTodos?: (() => void) | undefined;
   browserAvailable: boolean;
   terminalAvailable: boolean;
   diffAvailable: boolean;
@@ -465,6 +472,19 @@ function RightPanelEmptyState(props: {
             available: props.subagentsAvailable,
             disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.subagents),
             onClick: props.onAddSubagents,
+          },
+        ]
+      : []),
+    ...(props.onAddTodos
+      ? [
+          {
+            label: msg("To-dos"),
+            description: msg("Keep a list of your own tasks."),
+            icon: ListTodoIcon,
+            shortcut: "O",
+            available: true,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.todos),
+            onClick: props.onAddTodos,
           },
         ]
       : []),
@@ -675,6 +695,8 @@ function surfaceTitle(
       return resolve(msg("Linked items"));
     case "subagents":
       return resolve(msg("Subagents"));
+    case "todos":
+      return resolve(msg("To-dos"));
     case "issue":
       // A git host numbers its issues; a tracker with keys of its own, such as Linear, names them.
       return /^\d+$/.test(surface.key) ? `#${surface.key}` : surface.key;
@@ -794,6 +816,8 @@ function SurfaceIcon({
       );
     case "issue":
       return <IssueSurfaceIcon surface={surface} environmentId={environmentId} />;
+    case "todos":
+      return <ListTodoIcon className="size-3 shrink-0" />;
     case "thread":
       return <SideChatTabIcon environmentId={environmentId} threadId={surface.threadId} />;
     case "linked-thread":
@@ -1429,6 +1453,18 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
           },
         ]
       : []),
+    ...(props.onAddTodos
+      ? [
+          {
+            label: msg("To-dos"),
+            icon: ListTodoIcon,
+            shortcut: "O",
+            available: true,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.todos),
+            onClick: props.onAddTodos,
+          },
+        ]
+      : []),
     ...(props.onAddSideChat
       ? [
           {
@@ -1960,6 +1996,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
             onAddPullRequests={props.onAddPullRequests}
             onAddDevice={props.onAddDevice}
             onAddSubagents={props.onAddSubagents}
+            onAddTodos={props.onAddTodos}
             onAddSideChat={props.onAddSideChat}
             browserAvailable={props.browserAvailable}
             terminalAvailable={props.terminalAvailable}

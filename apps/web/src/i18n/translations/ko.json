@@ -21989,5 +21989,19 @@
   "56a3cb02e961194c": "아직 서브에이전트가 없습니다",
   "1108860eb12b1a2c": "서브에이전트, 풀 리퀘스트 및 변경 사항 패널 미리 열기",
   "5343a6d5a58c9fee": "활성 서브에이전트와 연결된 풀 리퀘스트를 먼저 엽니다. 없으면 3개 이상의 파일 또는 50줄 이상이 편집되었을 때 변경 사항을 엽니다.",
-  "03f05e395eb0ecad": "자동 열기 서브에이전트 에이전트 변경 사항 풀 리퀘스트 PR 오른쪽 패널 완료"
+  "03f05e395eb0ecad": "자동 열기 서브에이전트 에이전트 변경 사항 풀 리퀘스트 PR 오른쪽 패널 완료",
+  "2cf0ffa7e34795e7": "Always available.",
+  "5790e92d47208b33": "To-dos",
+  "6373e8206cbe2b78": "Keep a list of your own tasks.",
+  "53768d7ec9624eb7": ["To-dos, ", ["count"], " open"],
+  "86809009996a2074": "New to-do",
+  "50667adfa2f5a715": "Add a to-do",
+  "d91b9701b3bd9223": "Add to-do",
+  "872cfce49c5e09c8": "Nothing to do yet.",
+  "37812762a14a48fa": "Saved on this device and shared by every thread.",
+  "cf042a4291a56972": [["open"], " open, ", ["completed"], " done"],
+  "a1d046a5595cda93": [["open"], " open"],
+  "c5dbc87899c7e1f1": "Clear completed",
+  "adf638238deaa7a0": "Toggle to-do",
+  "ff7e0239b9a585ac": "Delete to-do"
 }

@@ -23283,5 +23283,19 @@
   "56a3cb02e961194c": "Aucun sous-agent pour le moment",
   "1108860eb12b1a2c": "Ouvrir proactivement les panneaux des sous-agents, des pull requests et des modifications",
   "5343a6d5a58c9fee": "Ouvre d’abord les sous-agents actifs et les pull requests associées. Sinon, ouvre Modifications pour des changements touchant au moins 3 fichiers ou 50 lignes.",
-  "03f05e395eb0ecad": "proactif ouvrir automatiquement sous-agents agents diff pull request pr panneau de droite agent fin"
+  "03f05e395eb0ecad": "proactif ouvrir automatiquement sous-agents agents diff pull request pr panneau de droite agent fin",
+  "2cf0ffa7e34795e7": "Always available.",
+  "5790e92d47208b33": "To-dos",
+  "6373e8206cbe2b78": "Keep a list of your own tasks.",
+  "53768d7ec9624eb7": ["To-dos, ", ["count"], " open"],
+  "86809009996a2074": "New to-do",
+  "50667adfa2f5a715": "Add a to-do",
+  "d91b9701b3bd9223": "Add to-do",
+  "872cfce49c5e09c8": "Nothing to do yet.",
+  "37812762a14a48fa": "Saved on this device and shared by every thread.",
+  "cf042a4291a56972": [["open"], " open, ", ["completed"], " done"],
+  "a1d046a5595cda93": [["open"], " open"],
+  "c5dbc87899c7e1f1": "Clear completed",
+  "adf638238deaa7a0": "Toggle to-do",
+  "ff7e0239b9a585ac": "Delete to-do"
 }
